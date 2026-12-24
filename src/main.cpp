@@ -66,3 +66,10 @@ int readNumber(const string& prompt, int min, int max) {
 
     return -1;
 }
+
+bool isMember() {
+    const string university = readText("University name");
+    const int id = readNumber("Student ID", 1, numeric_limits<int>::max());
+
+    return upper(university) == UNIVERSITY && id >= 1 && id < 5;
+}
