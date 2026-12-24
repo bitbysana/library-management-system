@@ -25,3 +25,44 @@ const array<Department, DEPARTMENT_COUNT> LIBRARY = {{
     {"IR", {"The World Order", "Diplomacy", "Pak Study", "Political Science", "On China", "On War", "Nationalism", "Nation's Failure", "Articles", "History"}},
     {"Maths", {"Algebra", "Calculus", "Geometry", "Trigonometry", "Differentiation", "Integration", "Vectors", "Graphs", "Matrices", "Sets and Functions"}},
 }};
+
+string upper(string text) {
+    for (char& letter : text) {
+        letter = static_cast<char>(toupper(static_cast<unsigned char>(letter)));
+    }
+
+    return text;
+}
+
+string readText(const string& prompt) {
+    string value;
+
+    while (value.empty() && cin) {
+        cout << prompt << ": ";
+        getline(cin >> ws, value);
+    }
+
+    return value;
+}
+
+int readNumber(const string& prompt, int min, int max) {
+    int value = 0;
+
+    while (cin) {
+        cout << prompt << ": ";
+
+        if (cin >> value && value >= min && value <= max) {
+            return value;
+        }
+
+        if (cin.eof()) {
+            break;
+        }
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Enter a number from " << min << " to " << max << ".\n";
+    }
+
+    return -1;
+}
