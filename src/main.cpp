@@ -103,3 +103,14 @@ void issueBook(const Department& department) {
     cout << "Remaining books: " << BOOK_COUNT - 1 << '\n';
     cout << "Please return it within a week.\n";
 }
+
+void addBook() {
+    const string book = readText("Name of the new book");
+
+    if (book.empty()) {
+        return;
+    }
+
+    cout << "\n\"" << book << "\" has been added.\n";
+    cout << "Total books: " << BOOK_COUNT + 1 << '\n';
+}
