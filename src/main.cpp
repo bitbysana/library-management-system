@@ -73,3 +73,21 @@ bool isMember() {
 
     return upper(university) == UNIVERSITY && id >= 1 && id < 5;
 }
+
+int chooseDepartment() {
+    cout << "\nDepartments\n";
+
+    for (int i = 0; i < DEPARTMENT_COUNT; ++i) {
+        cout << i + 1 << ". " << LIBRARY[i].name << '\n';
+    }
+
+    return readNumber("Choose a department", 1, DEPARTMENT_COUNT) - 1;
+}
+
+void showBooks(const Department& department) {
+    cout << '\n' << department.name << " books\n";
+
+    for (int i = 0; i < BOOK_COUNT; ++i) {
+        cout << i + 1 << ". " << department.books[i] << '\n';
+    }
+}
