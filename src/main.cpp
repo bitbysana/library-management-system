@@ -91,3 +91,15 @@ void showBooks(const Department& department) {
         cout << i + 1 << ". " << department.books[i] << '\n';
     }
 }
+
+void issueBook(const Department& department) {
+    const int book = readNumber("Choose a book", 1, BOOK_COUNT);
+
+    if (book < 1) {
+        return;
+    }
+
+    cout << "\nTake \"" << department.books[book - 1] << "\" from the counter.\n";
+    cout << "Remaining books: " << BOOK_COUNT - 1 << '\n';
+    cout << "Please return it within a week.\n";
+}
