@@ -114,3 +114,34 @@ void addBook() {
     cout << "\n\"" << book << "\" has been added.\n";
     cout << "Total books: " << BOOK_COUNT + 1 << '\n';
 }
+
+int main() {
+    if (!isMember()) {
+        cout << "\nOnly registered " << UNIVERSITY << " students can use this library.\n";
+        return 0;
+    }
+
+    const int index = chooseDepartment();
+
+    if (index < 0) {
+        return 0;
+    }
+
+    const Department& department = LIBRARY[index];
+    const int action = readNumber("Enter 1 to get a book or 2 to add a book", 1, 2);
+
+    if (action < 1) {
+        return 0;
+    }
+
+    showBooks(department);
+
+    if (action == 1) {
+        issueBook(department);
+    } else {
+        addBook();
+    }
+
+    cout << "Thanks!\n";
+    return 0;
+}
